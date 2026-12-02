@@ -9,7 +9,7 @@ import { LANGS, MENU_LABEL, CATEGORY, T, joinMenus } from "../_includes/kobe/i18
 
 const SITE = "https://halal-food-wagyu.com";
 const MENU_ORDER = ["burger", "steak", "ramen"];
-const CARD_IMAGE = { burger: "card-burger.jpg", steak: "card-steak.jpg", ramen: "card-ramen.jpg" };
+const CARD_IMAGE = { burger: "../gots/feature-burger.jpg", steak: "card-steak.jpg", ramen: "card-ramen.jpg" };  // バーガーは KOBE BEEF ロゴ入りを使わず、和牛バンズの写真
 // コンボは構成メニューを両方出す店舗だけ（店内POP 10/5版）
 const COMBOS = [["burger", "steak"], ["burger", "steak"], ["ramen", "steak"]];
 

@@ -274,7 +274,7 @@
         "zh-hans",
         "fr"
       ],
-      "heroImage": "hero-burger.jpg"
+      "heroImage": "../gots/hero-burger.jpg"
     },
     {
       "permalink": "tokyo/shinjuku-higashiguchi",

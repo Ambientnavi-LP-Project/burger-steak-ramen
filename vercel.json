@@ -32,6 +32,46 @@
       "source": "/kyoto/gots-ramen/",
       "destination": "/kyoto/gots-gojozaka-ramen/",
       "permanent": true
+    },
+    {
+      "source": "/tokyo/tsukiji",
+      "destination": "https://steak.halal-food-wagyu.com/tokyo/higashi-ginza/",
+      "permanent": true
+    },
+    {
+      "source": "/tokyo/tsukiji/",
+      "destination": "https://steak.halal-food-wagyu.com/tokyo/higashi-ginza/",
+      "permanent": true
+    },
+    {
+      "source": "/tokyo/akihabara",
+      "destination": "https://steak.halal-food-wagyu.com/tokyo/asakusa/",
+      "permanent": true
+    },
+    {
+      "source": "/tokyo/akihabara/",
+      "destination": "https://steak.halal-food-wagyu.com/tokyo/asakusa/",
+      "permanent": true
+    },
+    {
+      "source": "/osaka/tsutenkaku",
+      "destination": "/osaka/dotonbori/",
+      "permanent": true
+    },
+    {
+      "source": "/osaka/tsutenkaku/",
+      "destination": "/osaka/dotonbori/",
+      "permanent": true
+    },
+    {
+      "source": "/osaka/nipponbashi",
+      "destination": "/osaka/dotonbori/",
+      "permanent": true
+    },
+    {
+      "source": "/osaka/nipponbashi/",
+      "destination": "/osaka/dotonbori/",
+      "permanent": true
     }
   ]
 }

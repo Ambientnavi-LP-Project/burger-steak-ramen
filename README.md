@@ -103,7 +103,7 @@ GTM 側で URL（ホスト名／パス）から解決する。
 `oshiage` / `meiji-jingu` は `reserveUrl` が空（予約CTAは電話リンク・`tel_click`）。
 `oshiage` は旧URL（`/shops/.../reserve`）が TableCheck で not-found になっていたため 2026-09-29 に空にした。
 
-`tsukiji` / `akihabara` / `tsutenkaku` / `nipponbashi` は閉店のため 2026-12 に店舗データを削除し、`vercel.json` で近隣店舗へ 301 転送している。
+`tsukiji` / `akihabara` / `tsutenkaku` / `nipponbashi` は閉店のため 2026-12 に店舗データを削除し、`vercel.json` で近隣店舗へ 301 転送している（2026-12-16〜休業予定の店舗は転送先にしない）。
 
 `reserveUrl` には **リダイレクト後の最終URL**（`https://www.tablecheck.com/en/<shop>/reserve/message` または `/reserve/landing`）を入れる。
 `/shops/.../reserve` やUTM付きのURLはクロスドメイン計測が切れるので使わない。

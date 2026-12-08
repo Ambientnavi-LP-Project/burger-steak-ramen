@@ -55,22 +55,22 @@
     },
     {
       "source": "/osaka/tsutenkaku",
-      "destination": "/osaka/dotonbori/",
+      "destination": "https://burger.halal-food-wagyu.com/osaka/kuromon-market/",
       "permanent": true
     },
     {
       "source": "/osaka/tsutenkaku/",
-      "destination": "/osaka/dotonbori/",
+      "destination": "https://burger.halal-food-wagyu.com/osaka/kuromon-market/",
       "permanent": true
     },
     {
       "source": "/osaka/nipponbashi",
-      "destination": "/osaka/dotonbori/",
+      "destination": "https://steak.halal-food-wagyu.com/osaka/dotonbori-higashidori/",
       "permanent": true
     },
     {
       "source": "/osaka/nipponbashi/",
-      "destination": "/osaka/dotonbori/",
+      "destination": "https://steak.halal-food-wagyu.com/osaka/dotonbori-higashidori/",
       "permanent": true
     }
   ]

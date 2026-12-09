@@ -4,7 +4,7 @@
 # - 計測要件（docs: LP作成プロンプト.md）
 #   ・予約CTAは必ず <a href>。TableCheck URL は stores.json の reserveUrl をそのまま（UTMを付けない／/reserve/message 等の最終URL）
 #   ・reserveUrl が空の店舗は全CTAが tel: + tel_click に切り替わる
-#   ・dataLayer.push は head の店舗情報と [data-ga-event] ハンドラの2か所だけ
+#   ・dataLayer.push は head の店舗情報・[data-ga-event] ハンドラ・セクション到達(section_view)の3か所だけ
 #   ・ACQ-FORWARD（partials/acq-forward.njk）と GTM（head / body 直後）を消さない
 pagination:
   data: kobePages
@@ -192,7 +192,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <main>
-<section>
+<section data-section="hero">
   <img class="kb-hero__img" src="/image/kobe/{{ store.heroImage }}" alt="{{ p.h1 }}" width="1200" height="800">
   <div class="kb-hero__body">
     <span class="kb-kicker">{{ store.areaLabel }} · {{ t.city }}</span>
@@ -224,13 +224,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="kb-info" aria-label="Store information">
+<section data-section="info" class="kb-info" aria-label="Store information">
   <div><span>{{ t.hours }}</span><strong>{{ store.hoursFull }}</strong></div>
   <div><span>{{ (p.firstStation.name if p.walkText else t.navAccess) if p.firstStation else t.navAccess }}</span><strong>{{ p.walkText if p.walkText else (p.firstStation.name if p.firstStation else '') }}</strong></div>
   <div><span>{{ t.dietary }}</span><strong>{{ t.dietaryValue }}</strong></div>
 </section>
 
-<section id="menu" class="kb-section">
+<section data-section="menu" id="menu" class="kb-section">
   <h2 class="kb-h2">{{ t.menu }}</h2>
   <div class="kb-cards">
     {%- for c in p.cats %}
@@ -248,7 +248,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="kb-cta" href="{{ p.reserve.href }}" {{ reserveAttrs | safe }} data-ga-event="{{ p.reserve.event }}" data-ga-location="entry_menu">{{ p.reserve.label }}</a>
 </section>
 
-<section id="halal" class="kb-section kb-section--alt">
+<section data-section="halal" id="halal" class="kb-section kb-section--alt">
   <h2 class="kb-h2">{{ t.about }}</h2>
   <p style="margin:0">{{ p.aboutBody }}</p>
   <div class="kb-about-grid">
@@ -259,14 +259,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 {%- if not store.hideGoogleLinks and store.mapPlaceUrl %}
-<section id="reviews" class="kb-section">
+<section data-section="reviews" id="reviews" class="kb-section">
   <h2 class="kb-h2">{{ t.reviews }}</h2>
   <p style="margin:0;color:var(--muted)">{{ t.reviewsBody }}</p>
   <a class="kb-ghost" href="{{ store.mapPlaceUrl }}" target="_blank" rel="noopener noreferrer" data-ga-event="map_click" data-ga-location="entry_reviews">{{ t.seeReviews }}</a>
 </section>
 {%- endif %}
 
-<section id="access" class="kb-section kb-section--alt">
+<section data-section="access" id="access" class="kb-section kb-section--alt">
   <h2 class="kb-h2">{{ t.access }}</h2>
   <div class="kb-table">
     <div><span>{{ t.hours }}</span><strong>{{ store.hoursFull }}</strong></div>
@@ -283,7 +283,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="kb-ghost" href="{{ store.mapPlaceUrl }}" target="_blank" rel="noopener noreferrer" data-ga-event="map_click" data-ga-location="entry_access">{{ t.openMaps }}</a>
 </section>
 
-<section id="reserve" class="kb-section">
+<section data-section="reserve" id="reserve" class="kb-section">
   <h2 class="kb-h2" style="color:#FFFFFF;border-bottom:0;padding-bottom:0">{{ p.reserveTitle }}</h2>
   <div class="kb-table">
     <div><span>{{ t.hours }}</span><strong>{{ store.hoursFull }}</strong></div>
@@ -301,7 +301,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 </main>
 
-<footer class="kb-footer">
+<footer data-section="footer" class="kb-footer">
   <a class="kb-cta" href="{{ p.reserve.href }}" {{ reserveAttrs | safe }} data-ga-event="{{ p.reserve.event }}" data-ga-location="footer">{{ p.reserve.label }}</a>
   <div>
     <strong>{{ store.fullName }}</strong><br>
@@ -326,7 +326,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
 /* === クリック計測（data-ga-event → dataLayer → GTM → GA4）===
-   計測したい要素に data-ga-event="イベント名" を付けるだけ。dataLayer.push はここと head の2か所のみ。 */
+   計測したい要素に data-ga-event="イベント名" を付けるだけ。dataLayer.push はここと head、セクション到達(section_view)の3か所のみ。 */
 window.dataLayer = window.dataLayer || [];
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-ga-event]');
@@ -340,6 +340,40 @@ document.addEventListener('click', function (e) {
       channel: 'map'
     });
 }, true);
+</script>
+<script>
+/* === セクション到達計測（どこまで読まれたか）===
+   data-section を持つ要素が画面に入ったら、1ページ表示につき1回だけ送る。
+   - GA4: dataLayer に event "section_view" / event_label=セクション名
+     （店舗・業態などは head で dataLayer に積んだ値が GTM 側でそのまま使われる）
+   - Clarity: カスタムイベント "section_<名前>"（録画・ヒートマップの絞り込み用） */
+(function () {
+  function init() {
+    if (!('IntersectionObserver' in window)) return;
+    window.dataLayer = window.dataLayer || [];
+    var seen = {};
+    function onSeen(entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var name = en.target.getAttribute('data-section');
+        if (!name || seen[name]) return;
+        seen[name] = true;
+        if (en.target._secObs) en.target._secObs.unobserve(en.target);
+        window.dataLayer.push({ event: 'section_view', event_label: name });
+        if (typeof window.clarity === 'function') { try { window.clarity('event', 'section_' + name); } catch (e) {} }
+      });
+    }
+    /* 通常セクション：上端が画面の上70%に入った時点で到達（縦長セクションでも発火する） */
+    var io = new IntersectionObserver(onSeen, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
+    /* フッター：ページ最下部で上70%まで上がらないため、少しでも見えたら到達 */
+    var ioEnd = new IntersectionObserver(onSeen, { threshold: 0 });
+    document.querySelectorAll('[data-section]').forEach(function (el) {
+      if (el.tagName === 'FOOTER') { el._secObs = ioEnd; ioEnd.observe(el); }
+      else if (el.offsetParent !== null || getComputedStyle(el).position === 'fixed') { el._secObs = io; io.observe(el); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
 
 {% include "partials/acq-forward.njk" %}

@@ -1873,7 +1873,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </nav>
 
 <!-- ============ FV ============ -->
-<section class="hero">
+<section data-section="hero" class="hero">
   <div class="hero-media">
     <div class="hero-slideshow">
       <img class="hero-slide is-active" src="/image/steak/Wagyu%20Steak.jpg" alt="Halal Japanese Wagyu steak" fetchpriority="high">
@@ -1913,7 +1913,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       Real Japanese Wagyu, prepared the Muslim-friendly way — moments from <span>{{ store.landmark | safe }}</span>.
     </p>
     <div class="hero-ctas">
-      <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="btn-primary" data-ga-event="{{ reserveEvent }}">Reserve a Table</a>
+      <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="btn-primary" data-ga-event="{{ reserveEvent }}" data-ga-location="hero">Reserve a Table</a>
       <a href="#menu" class="btn-secondary">View Menu</a>
     </div>
     <div class="hero-trust">
@@ -1931,11 +1931,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <span class="sp-item"><span class="sp-dot"></span><strong>8</strong> <span class="sp-label-long">viewing now</span><span class="sp-label-short">viewing</span></span>
   <span class="sp-divider"></span>
   <span class="sp-item"><span class="sp-check">✓</span><strong>13</strong> <span class="sp-label-long">booked today</span><span class="sp-label-short">booked</span></span>
-  <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="sp-cta" data-ga-event="{{ reserveEvent }}">RESERVE →</a>
+  <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="sp-cta" data-ga-event="{{ reserveEvent }}" data-ga-location="float_cta">RESERVE →</a>
 </div>
 
 <!-- ============ MENU (right after hero) ============ -->
-<section class="menu" id="menu">
+<section data-section="menu" class="menu" id="menu">
   <div class="container">
     <div class="menu-header reveal">
       <div class="eyebrow">SIGNATURE</div>
@@ -2006,7 +2006,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- ============ FULL MENU (tabbed) ============ -->
-<section class="full-menu light-section" id="full-menu">
+<section data-section="full-menu" class="full-menu light-section" id="full-menu">
   <div class="container">
     <div class="full-menu-header reveal">
       <div class="eyebrow" style="justify-content: center;">FULL MENU</div>
@@ -2175,13 +2175,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         ※ All items above are <strong style="color: var(--light-ink);">Japanese Wagyu, pork-free<template data-hidden="alcohol"> and alcohol-free</template></strong>.<br>
         ※ See in-store menu for full pricing.
       </p>
-      <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="fm-cta" data-ga-event="{{ reserveEvent }}">Reserve a Table →</a>
+      <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="fm-cta" data-ga-event="{{ reserveEvent }}" data-ga-location="full-menu">Reserve a Table →</a>
     </div>
   </div>
 </section>
 
 <!-- ============ OUR PROMISE ============ -->
-<section class="promise">
+<section data-section="promise" class="promise">
   <div class="container promise-inner">
     <div class="promise-header reveal">
       <div class="eyebrow">OUR PROMISE</div>
@@ -2224,7 +2224,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ============ REVIEWS ============ -->
 {% if not store.hideReviews %}
-<section class="reviews">
+<section data-section="reviews" class="reviews">
   <div class="container">
     <div class="reviews-header reveal">
       <div class="eyebrow">GUEST REVIEWS</div>
@@ -2267,14 +2267,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     {% if not store.hideGoogleLinks %}<div class="reviews-cta reveal">
-      <a href="{{ store.mapPlaceUrl }}" target="_blank" rel="noopener noreferrer" data-ga-event="map_click">Read more on Google →</a>
+      <a href="{{ store.mapPlaceUrl }}" target="_blank" rel="noopener noreferrer" data-ga-event="map_click" data-ga-location="reviews">Read more on Google →</a>
     </div>{% endif %}
   </div>
 </section>
 {% endif %}
 
 <!-- ============ FROM MIYAZAKI ============ -->
-<section class="farm light-section">
+<section data-section="farm" class="farm light-section">
   <div class="container farm-inner">
     <div class="farm-header reveal">
       <div class="eyebrow">OUR ROOTS</div>
@@ -2315,7 +2315,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- ============ MUSLIM-FRIENDLY ============ -->
-<section class="halal">
+<section data-section="halal" class="halal">
   <div class="container">
     <div class="halal-header reveal">
       <div class="eyebrow">PEACE OF MIND</div>
@@ -2368,7 +2368,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ============ WHY HERE ============ -->
 <!-- 改修: 背景動画を削除。単色背景（CSS）。storyBgImage 指定時のみ JS が画像を当てる -->
-<section class="why">
+<section data-section="why" class="why">
   <div class="why-overlay"></div>
   <div class="container">
     <div class="why-header reveal">
@@ -2405,7 +2405,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- ============ ACCESS ============ -->
-<section class="access light-section">
+<section data-section="access" class="access light-section">
   <div class="container">
     <div class="access-grid{% if store.hideGoogleLinks %} is-map-hidden{% endif %}">
       <div class="access-info reveal">
@@ -2462,14 +2462,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen></iframe>
         </div>
-        <a href="{{ store.mapPlaceUrl }}" target="_blank" rel="noopener noreferrer" class="access-map-link" data-ga-event="map_click">Open in Google Maps →</a>
+        <a href="{{ store.mapPlaceUrl }}" target="_blank" rel="noopener noreferrer" class="access-map-link" data-ga-event="map_click" data-ga-location="access">Open in Google Maps →</a>
       </div>{% endif %}
     </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="faq">
+<section data-section="faq" class="faq">
   <div class="container">
     <div class="faq-grid">
       <div class="faq-header reveal">
@@ -2513,7 +2513,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- ============ FINAL CTA ============ -->
-<section class="final" id="reserve">
+<section data-section="reserve" class="final" id="reserve">
   <div class="container final-content">
     <div class="eyebrow">RESERVE YOUR TABLE</div>
     <h2>
@@ -2525,7 +2525,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </p>
     <div class="final-urgent">Lunch and dinner seats filling fast</div>
     <div>
-      <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="final-primary" data-ga-event="{{ reserveEvent }}">{% if store.reserveUrl %}Reserve via TableCheck{% else %}Call to Reserve{% endif %}</a>
+      <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="final-primary" data-ga-event="{{ reserveEvent }}" data-ga-location="reserve">{% if store.reserveUrl %}Reserve via TableCheck{% else %}Call to Reserve{% endif %}</a>
     </div>
 
     <p style="font-size: 13px; color: rgba(245, 241, 234, 0.6); margin-top: 28px; letter-spacing: 0.05em;">
@@ -2534,7 +2534,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </p>
 
     <div class="final-channels">
-      <a href="{{ store.phoneHref }}" class="final-channel" data-ga-event="tel_click">
+      <a href="{{ store.phoneHref }}" class="final-channel" data-ga-event="tel_click" data-ga-location="reserve">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>{{ store.phone | safe }}</span>
       </a>
@@ -2542,7 +2542,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <span>Email us</span>
       </a>
-      <a href="{{ store.instagramUrl or stores.defaults.instagramUrl }}" target="_blank" rel="noopener" class="final-channel" data-ga-event="outbound_click">
+      <a href="{{ store.instagramUrl or stores.defaults.instagramUrl }}" target="_blank" rel="noopener" class="final-channel" data-ga-event="outbound_click" data-ga-location="reserve">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         <span>Instagram DM</span>
       </a>
@@ -2571,20 +2571,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="exit-modal-body">
       <span>Our own wagyu, every step. One precious meal. Five minutes from <span>{{ store.landmark | safe }}</span>.</span>
     </div>
-    <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="exit-modal-cta" onclick="closeExitModal()" data-ga-event="{{ reserveEvent }}">Reserve Now →</a>
+    <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="exit-modal-cta" onclick="closeExitModal()" data-ga-event="{{ reserveEvent }}" data-ga-location="float_cta">Reserve Now →</a>
     <button type="button" class="exit-modal-skip" onclick="closeExitModal()">Maybe later</button>
   </div>
 </div>
 
 <!-- ============ FOOTER ============ -->
-<footer>
+<footer data-section="footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <span class="footer-brand-name">{{ store.fullName | safe }}</span>
       </div>
       <div class="footer-social">
-        <a href="{{ store.instagramUrl or stores.defaults.instagramUrl }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram" data-ga-event="outbound_click">
+        <a href="{{ store.instagramUrl or stores.defaults.instagramUrl }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram" data-ga-event="outbound_click" data-ga-location="footer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
       </div>
@@ -2763,6 +2763,40 @@ document.addEventListener('click', function (e) {
     });
 }, true);
 
+</script>
+<script>
+/* === セクション到達計測（どこまで読まれたか）===
+   data-section を持つ要素が画面に入ったら、1ページ表示につき1回だけ送る。
+   - GA4: dataLayer に event "section_view" / event_label=セクション名
+     （店舗・業態などは head で dataLayer に積んだ値が GTM 側でそのまま使われる）
+   - Clarity: カスタムイベント "section_<名前>"（録画・ヒートマップの絞り込み用） */
+(function () {
+  function init() {
+    if (!('IntersectionObserver' in window)) return;
+    window.dataLayer = window.dataLayer || [];
+    var seen = {};
+    function onSeen(entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var name = en.target.getAttribute('data-section');
+        if (!name || seen[name]) return;
+        seen[name] = true;
+        if (en.target._secObs) en.target._secObs.unobserve(en.target);
+        window.dataLayer.push({ event: 'section_view', event_label: name });
+        if (typeof window.clarity === 'function') { try { window.clarity('event', 'section_' + name); } catch (e) {} }
+      });
+    }
+    /* 通常セクション：上端が画面の上70%に入った時点で到達（縦長セクションでも発火する） */
+    var io = new IntersectionObserver(onSeen, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
+    /* フッター：ページ最下部で上70%まで上がらないため、少しでも見えたら到達 */
+    var ioEnd = new IntersectionObserver(onSeen, { threshold: 0 });
+    document.querySelectorAll('[data-section]').forEach(function (el) {
+      if (el.tagName === 'FOOTER') { el._secObs = ioEnd; ioEnd.observe(el); }
+      else if (el.offsetParent !== null || getComputedStyle(el).position === 'fixed') { el._secObs = io; io.observe(el); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
 
 {% include "partials/acq-forward.njk" %}

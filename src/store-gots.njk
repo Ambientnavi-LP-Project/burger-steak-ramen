@@ -5,7 +5,7 @@
 # - 計測要件（docs: LP作成プロンプト.md）
 #   ・予約CTAは必ず <a href>。TableCheck URL は stores.json の reserveUrl をそのまま（UTMを付けない／/reserve/landing|message の最終URL）
 #   ・reserveUrl が空の店舗は全CTAが tel: + tel_click に切り替わる
-#   ・dataLayer.push は head の店舗情報と [data-ga-event] ハンドラの2か所だけ
+#   ・dataLayer.push は head の店舗情報・[data-ga-event] ハンドラ・セクション到達(section_view)の3か所だけ
 #   ・ACQ-FORWARD（partials/acq-forward.njk）と GTM（head / body 直後）を消さない
 # - ミシュランの記述は Our story の年表1か所＋注記のみ（承継前の GOTS の話として書く。誤認防止）
 pagination:
@@ -226,7 +226,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main>
 {%- if store.heroImage %}
 {#- 料理写真つきヒーロー（2026-10 案B-1）：写真 → ロゴ → 見出し → 予約ボタン → ハラル表記 → 説明文。CTA の作り・data-ga-location="hero" は写真なし版と同じ #}
-<section class="gt-hero gt-hero--photo">
+<section data-section="hero" class="gt-hero gt-hero--photo">
   <div class="gt-hero__media"><picture>{% if store.heroImageWide %}<source media="(min-width:900px)" srcset="/image/gots/{{ store.heroImageWide }}">{% endif %}<img src="/image/gots/{{ store.heroImage }}" alt="{{ store.heroImageAlt or store.featureAlt or store.h1 }}" width="1200" height="800" fetchpriority="high"></picture><span class="gt-hero__fade" aria-hidden="true"></span></div>
   <div class="gt-hero__body">
     {%- if store.heroLogo %}
@@ -249,7 +249,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 {%- else %}
-<section class="gt-hero"><div class="gt-wrap">
+<section data-section="hero" class="gt-hero"><div class="gt-wrap">
   {%- if store.heroLogo %}
   <img class="gt-hero__logo" src="/image/gots/{{ store.heroLogo.file }}" alt="{{ store.fullName }}" width="{{ store.heroLogo.w }}" height="{{ store.heroLogo.h }}">
   {%- if store.heroLogo.caption %}<p class="gt-hero__caption">{{ store.heroLogo.caption }}</p>{% endif %}
@@ -276,7 +276,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   {%- endif %}{%- endfor %}
 </div></div>
 
-<section class="gt-sec" id="menu"><div class="gt-wrap">
+<section data-section="menu" class="gt-sec" id="menu"><div class="gt-wrap">
   <div class="gt-eyebrow"><span class="gt-dot"></span>Menu</div>
   <h2 class="gt-h2">{{ store.menuTitle }}</h2>
   <p class="gt-intro">{{ store.menuIntro }}</p>
@@ -297,7 +297,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <template data-hidden="1962">
-<section class="gt-sec gt-story" id="story"><div class="gt-wrap">
+<section data-section="story" class="gt-sec gt-story" id="story"><div class="gt-wrap">
   <div class="gt-kicker">WAGYU GOTS</div>
   <div class="gt-eyebrow"><span class="gt-dot"></span>Our story</div>
   <h2 class="gt-h2">{{ store.storyTitle }}</h2>
@@ -322,7 +322,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 </template>
 
-<section class="gt-sec" id="halal"><div class="gt-wrap gt-narrow">
+<section data-section="halal" class="gt-sec" id="halal"><div class="gt-wrap gt-narrow">
   <div class="gt-eyebrow"><span class="gt-dot"></span>Halal &amp; dietary</div>
   <h2 class="gt-h2">Made for Muslim travelers</h2>
   <ul class="gt-list">
@@ -331,7 +331,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </ul>
 </div></section>
 
-<section class="gt-sec gt-access" id="access"><div class="gt-wrap{% if store.mapEmbedUrl and not store.hideGoogleLinks %} gt-split{% else %} gt-narrow{% endif %}">
+<section data-section="access" class="gt-sec gt-access" id="access"><div class="gt-wrap{% if store.mapEmbedUrl and not store.hideGoogleLinks %} gt-split{% else %} gt-narrow{% endif %}">
   {%- if store.mapEmbedUrl and not store.hideGoogleLinks %}
   <iframe class="gt-map" src="{{ store.mapEmbedUrl }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{{ store.fullName }}" allowfullscreen></iframe>
   {%- endif %}
@@ -356,7 +356,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div></section>
 
-<section class="gt-sec gt-faq" id="faq"><div class="gt-wrap gt-narrow">
+<section data-section="faq" class="gt-sec gt-faq" id="faq"><div class="gt-wrap gt-narrow">
   <div class="gt-eyebrow"><span class="gt-dot"></span>FAQ</div>
   <h2 class="gt-h2">Before you visit</h2>
   {%- for q in store.faq %}
@@ -364,7 +364,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   {%- endfor %}
 </div></section>
 
-<section class="gt-reserve" id="reserve"><div class="gt-wrap">
+<section data-section="reserve" class="gt-reserve" id="reserve"><div class="gt-wrap">
   <div class="gt-eyebrow">Reservations</div>
   <h2 class="gt-h2" style="margin-top:8px">Book a table at {{ '轟津 GOTS' if isRamen else 'GOTS' }}</h2>
   <div class="gt-ctas">
@@ -373,7 +373,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 </main>
 
-<footer class="gt-ft"><div class="gt-wrap">
+<footer data-section="footer" class="gt-ft"><div class="gt-wrap">
   <img src="/image/gots/{{ store.footerLogo if store.footerLogo else (('mark' if isRamen else 'logo') + '-' + store.gotsType + '.png') }}" alt="" loading="lazy">
   {{ store.fullName }}<br>
   {{ store.addressHtml | safe }}<br>
@@ -386,7 +386,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
 /* === クリック計測（data-ga-event → dataLayer → GTM → GA4）===
-   計測したい要素に data-ga-event="イベント名" を付けるだけ。dataLayer.push はここと head の2か所のみ。 */
+   計測したい要素に data-ga-event="イベント名" を付けるだけ。dataLayer.push はここと head、セクション到達(section_view)の3か所のみ。 */
 window.dataLayer = window.dataLayer || [];
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-ga-event]');
@@ -400,6 +400,40 @@ document.addEventListener('click', function (e) {
       channel: 'map'
     });
 }, true);
+</script>
+<script>
+/* === セクション到達計測（どこまで読まれたか）===
+   data-section を持つ要素が画面に入ったら、1ページ表示につき1回だけ送る。
+   - GA4: dataLayer に event "section_view" / event_label=セクション名
+     （店舗・業態などは head で dataLayer に積んだ値が GTM 側でそのまま使われる）
+   - Clarity: カスタムイベント "section_<名前>"（録画・ヒートマップの絞り込み用） */
+(function () {
+  function init() {
+    if (!('IntersectionObserver' in window)) return;
+    window.dataLayer = window.dataLayer || [];
+    var seen = {};
+    function onSeen(entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var name = en.target.getAttribute('data-section');
+        if (!name || seen[name]) return;
+        seen[name] = true;
+        if (en.target._secObs) en.target._secObs.unobserve(en.target);
+        window.dataLayer.push({ event: 'section_view', event_label: name });
+        if (typeof window.clarity === 'function') { try { window.clarity('event', 'section_' + name); } catch (e) {} }
+      });
+    }
+    /* 通常セクション：上端が画面の上70%に入った時点で到達（縦長セクションでも発火する） */
+    var io = new IntersectionObserver(onSeen, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
+    /* フッター：ページ最下部で上70%まで上がらないため、少しでも見えたら到達 */
+    var ioEnd = new IntersectionObserver(onSeen, { threshold: 0 });
+    document.querySelectorAll('[data-section]').forEach(function (el) {
+      if (el.tagName === 'FOOTER') { el._secObs = ioEnd; ioEnd.observe(el); }
+      else if (el.offsetParent !== null || getComputedStyle(el).position === 'fixed') { el._secObs = io; io.observe(el); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
 {% include "partials/acq-forward.njk" %}
 </body>

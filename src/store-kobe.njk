@@ -150,6 +150,9 @@ img{display:block;max-width:100%}
 .kb-float__inner{display:flex;gap:8px;width:100%;max-width:560px;padding:10px 12px}
 .kb-float__tel{display:flex;align-items:center;justify-content:center;flex:0 0 52px;min-height:52px;border:1px solid var(--line);border-radius:4px;color:var(--gold-light)}
 .kb-float .kb-cta{flex:1 1 auto;min-height:52px}
+/* ヒーローの予約・電話ボタンと重ならないよう、ヒーロー表示中は隠す */
+.kb-float{transition:transform .35s ease}
+.kb-float.is-hidden{transform:translateY(110%);pointer-events:none}
 </style>
 </head>
 <body>
@@ -313,7 +316,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </div>
 
-<div class="kb-float">
+<div class="kb-float is-hidden" id="kbFloat">
   <div class="kb-float__inner">
     {%- if p.hasReserveUrl %}
     <a class="kb-float__tel" href="{{ store.phoneHref }}" aria-label="{{ t.call }}" data-ga-event="tel_click" data-ga-location="float_cta">
@@ -324,6 +327,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
+<script>
+(function(){
+  var bar=document.getElementById('kbFloat');
+  var hero=document.querySelector('[data-section="hero"]');
+  if(!bar) return;
+  if(!hero||!('IntersectionObserver' in window)){ bar.classList.remove('is-hidden'); return; }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ bar.classList.toggle('is-hidden', e.isIntersecting); }); },{rootMargin:'0px 0px -35% 0px'}).observe(hero);
+})();
+</script>
 <script>
 /* === クリック計測（data-ga-event → dataLayer → GTM → GA4）===
    計測したい要素に data-ga-event="イベント名" を付けるだけ。dataLayer.push はここと head、セクション到達(section_view)の3か所のみ。 */

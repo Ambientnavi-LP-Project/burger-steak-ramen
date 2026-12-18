@@ -1914,8 +1914,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </p>
     <div class="hero-ctas">
       <a href="{{ reserveHref }}" {{ reserveAttrs | safe }} class="btn-primary" data-ga-event="{{ reserveEvent }}" data-ga-location="hero">Reserve a Table</a>
-      <a href="#menu" class="btn-secondary">View Menu</a>
-    </div>
+{% if store.hideGoogleLinks %}      <a href="#menu" class="btn-secondary">View Menu</a>
+{% else %}      <a href="{{ store.mapPlaceUrl }}" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-ga-event="map_click" data-ga-location="hero">Get Directions →</a>
+{% endif %}    </div>
     <div class="hero-trust">
       <span class="star">★★★★★</span>
       <span><span>4.8 · Google Reviews</span></span>
@@ -2180,6 +2181,70 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- ============ ACCESS ============ -->
+<section data-section="access" class="access light-section">
+  <div class="container">
+    <div class="access-grid{% if store.hideGoogleLinks %} is-map-hidden{% endif %}">
+      <div class="access-info reveal">
+        <div class="eyebrow">FIND US</div>
+        <h2>
+          <span>Five minutes from </span><span class="accent">{{ store.landmark | safe }}</span>
+        </h2>
+
+        <div class="access-block">
+          <div class="access-block-label">Address</div>
+          <p>{{ store.addressHtml | safe }}</p>
+        </div>
+
+        <div class="access-block">
+          <div class="access-block-label">Stations</div>
+          <ul class="access-stations">
+{% for s in store.stations %}
+            <li>
+              <span>{{ s.name }}<small style="display:block;color:var(--light-muted);font-size:11px;letter-spacing:0.05em;margin-top:2px;">{{ s.line }}</small></span>
+              <span class="walk">{{ s.walk }}</span>
+            </li>
+{% endfor %}
+          </ul>
+        </div>
+
+        <div class="access-block">
+          <div class="access-block-label">Hours</div>
+          <p><span>{{ store.hoursFull | safe }}</span> · Open daily</p>
+        </div>
+
+{% if store.seats %}        <div class="access-block">
+          <div class="access-block-label">Seats</div>
+          <p>{{ store.seats | safe }}</p>
+        </div>
+{% endif %}
+
+        <div class="access-block">
+          <div class="access-block-label">Good to Know</div>
+          <ul class="access-amenities">
+            <li>Halal-friendly menu available</li>
+            <li>Takeout available</li>
+            <li>Child-friendly / Stroller accessible</li>
+            <li>Free Wi-Fi available</li>
+            <li>Non-smoking</li>
+          </ul>
+        </div>
+      </div>
+
+      {% if not store.hideGoogleLinks %}<div class="access-map-wrap reveal">
+        <div class="access-map">
+          <iframe
+            src="{{ store.mapEmbedUrl }}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+        <a href="{{ store.mapPlaceUrl }}" target="_blank" rel="noopener noreferrer" class="access-map-link" data-ga-event="map_click" data-ga-location="access">Open in Google Maps →</a>
+      </div>{% endif %}
+    </div>
+  </div>
+</section>
+
 <!-- ============ OUR PROMISE ============ -->
 <section data-section="promise" class="promise">
   <div class="container promise-inner">
@@ -2404,69 +2469,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ============ ACCESS ============ -->
-<section data-section="access" class="access light-section">
-  <div class="container">
-    <div class="access-grid{% if store.hideGoogleLinks %} is-map-hidden{% endif %}">
-      <div class="access-info reveal">
-        <div class="eyebrow">FIND US</div>
-        <h2>
-          <span>Five minutes from </span><span class="accent">{{ store.landmark | safe }}</span>
-        </h2>
-
-        <div class="access-block">
-          <div class="access-block-label">Address</div>
-          <p>{{ store.addressHtml | safe }}</p>
-        </div>
-
-        <div class="access-block">
-          <div class="access-block-label">Stations</div>
-          <ul class="access-stations">
-{% for s in store.stations %}
-            <li>
-              <span>{{ s.name }}<small style="display:block;color:var(--light-muted);font-size:11px;letter-spacing:0.05em;margin-top:2px;">{{ s.line }}</small></span>
-              <span class="walk">{{ s.walk }}</span>
-            </li>
-{% endfor %}
-          </ul>
-        </div>
-
-        <div class="access-block">
-          <div class="access-block-label">Hours</div>
-          <p><span>{{ store.hoursFull | safe }}</span> · Open daily</p>
-        </div>
-
-{% if store.seats %}        <div class="access-block">
-          <div class="access-block-label">Seats</div>
-          <p>{{ store.seats | safe }}</p>
-        </div>
-{% endif %}
-
-        <div class="access-block">
-          <div class="access-block-label">Good to Know</div>
-          <ul class="access-amenities">
-            <li>Halal-friendly menu available</li>
-            <li>Takeout available</li>
-            <li>Child-friendly / Stroller accessible</li>
-            <li>Free Wi-Fi available</li>
-            <li>Non-smoking</li>
-          </ul>
-        </div>
-      </div>
-
-      {% if not store.hideGoogleLinks %}<div class="access-map-wrap reveal">
-        <div class="access-map">
-          <iframe
-            src="{{ store.mapEmbedUrl }}"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen></iframe>
-        </div>
-        <a href="{{ store.mapPlaceUrl }}" target="_blank" rel="noopener noreferrer" class="access-map-link" data-ga-event="map_click" data-ga-location="access">Open in Google Maps →</a>
-      </div>{% endif %}
-    </div>
-  </div>
-</section>
 
 <!-- ============ FAQ ============ -->
 <section data-section="faq" class="faq">
